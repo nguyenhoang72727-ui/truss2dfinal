@@ -1,0 +1,6 @@
+include README.md VALIDATION.md HUONG_DAN_BO_SUNG.md
+include main.py pytest.ini requirements*.txt .gitattributes
+recursive-include tests *.py *.cjs
+recursive-include .github *.yml
+recursive-include trussapp/services/static *.html *.css *.js
+recursive-include examples *.json

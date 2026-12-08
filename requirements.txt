@@ -1,0 +1,2 @@
+# Compatibility installation: desktop, Excel, web, and automated tests.
+-e .[desktop,web,test]

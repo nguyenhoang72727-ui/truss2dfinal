@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Truss Analysis</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1 id="app-title">2D PLANAR TRUSS ANALYSIS</h1>
+      <p id="app-caption"></p>
+    </div>
+    <div class="controls">
+      <label><span id="lbl-language"></span>
+        <select id="language"></select></label>
+      <label><span id="lbl-template"></span>
+        <select id="template"></select></label>
+      <button id="btn-load-template" type="button"></button>
+      <button id="btn-open" type="button"></button>
+      <button id="btn-save" type="button"></button>
+      <input id="file-input" type="file" accept="application/json,.json" hidden>
+    </div>
+  </header>
+
+  <nav class="toolsbar" id="toolsbar" aria-label="Tools">
+    <button id="tb-import" type="button" data-i18n="tb.import_excel">Import Excel</button>
+    <button id="tb-export" type="button" data-i18n="tb.export_excel" disabled>Export Excel</button>
+    <button id="tb-template" type="button" data-i18n="tb.input_template">Input template</button>
+    <button id="tb-validate" type="button" data-i18n="tb.validate">Validate</button>
+    <span class="tb-gap"></span>
+    <button type="button" class="tool" data-tool="tolerances" data-i18n="tb.tolerances">Tolerances</button>
+    <button type="button" class="tool" data-tool="manual" data-i18n="tb.manual">Manual comparison</button>
+    <button type="button" class="tool" data-tool="verification" data-i18n="tb.verification">Verification</button>
+    <button type="button" class="tool" data-tool="results" data-i18n="tb.results_tool">Stress / displacement</button>
+    <button type="button" class="tool" data-tool="force" data-i18n="tb.force">Force widths</button>
+    <span class="tb-gap"></span>
+    <button id="tb-results" type="button" aria-pressed="true" data-i18n="tb.results" title="Show / hide the results panel (R)">Results</button>
+    <input id="excel-input" type="file" accept=".xlsx" hidden>
+  </nav>
+
+  <main class="layout">
+    <section class="panel editor" aria-label="Input tables">
+      <nav class="tabs" id="tabs" role="tablist"></nav>
+      <div id="editor-body"></div>
+    </section>
+
+    <section class="panel stage" aria-label="Drawing">
+      <div class="stage-bar">
+        <button id="btn-back" type="button" hidden></button>
+        <div class="stage-title">
+          <strong id="stage-title"></strong>
+          <span id="stage-hint"></span>
+        </div>
+        <ul class="legend" id="legend"></ul>
+        <span id="stage-status" class="stage-status" hidden></span>
+      </div>
+
+      <div class="canvas-wrap">
+        <svg id="canvas" role="img" aria-label="Truss drawing"></svg>
+
+        <div id="connect-banner" class="connect-banner" hidden></div>
+
+        <div id="selection-bar" class="selection-bar" hidden>
+          <span id="sel-summary" class="sel-summary"></span>
+          <button id="btn-sel-copy" type="button"></button>
+          <button id="btn-sel-mirror-v" type="button"></button>
+          <button id="btn-sel-mirror-h" type="button"></button>
+          <button id="btn-sel-delete" type="button" class="danger"></button>
+          <button id="btn-sel-clear" type="button" title="ESC">✕</button>
+        </div>
+
+        <div class="canvas-hud" aria-label="Canvas controls">
+          <span id="hud-coords" class="hud-coords">X: 0.00  Y: 0.00</span>
+          <span class="hud-sep"></span>
+          <label class="hud-snap">
+            <span id="lbl-snap">Snap</span>
+            <select id="snap-step" aria-label="Grid snap step">
+              <option value="auto" selected>Auto (≤ 1)</option>
+              <option value="1">1</option>
+              <option value="0.5">0.5</option>
+              <option value="0.25">0.25</option>
+              <option value="0.2">0.2</option>
+              <option value="0.1">0.1</option>
+            </select>
+          </label>
+          <button id="btn-guides" type="button" class="toggle active" title="Smart Guides">Guides</button>
+          <label class="hud-snap">
+            <span id="lbl-polar">Polar</span>
+            <select id="polar-step" aria-label="Polar tracking angle">
+              <option value="15" selected>15°</option>
+              <option value="30">30°</option>
+              <option value="45">45°</option>
+              <option value="0">Off</option>
+            </select>
+          </label>
+          <span class="hud-sep"></span>
+          <button id="btn-zoom-out" type="button" title="Zoom out">−</button>
+          <span id="hud-zoom" class="hud-zoom">100%</span>
+          <button id="btn-zoom-in" type="button" title="Zoom in">+</button>
+          <button id="btn-zoom-fit" type="button" title="Reset view">Fit</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel results" aria-label="Results">
+      <div id="status" class="status"></div>
+      <ul id="issues" class="issues"></ul>
+      <div id="tables"></div>
+    </section>
+  </main>
+
+  <div id="ctx-menu" class="ctx-menu" role="menu" hidden></div>
+
+  <div id="modal-backdrop" class="modal-backdrop" hidden>
+    <form id="mini-modal" class="mini-modal" novalidate>
+      <h4 id="modal-title"></h4>
+      <p id="modal-message" class="modal-message" hidden></p>
+      <div id="modal-fields" class="modal-fields"></div>
+      <div class="modal-actions">
+        <button id="modal-cancel" type="button"></button>
+        <button id="modal-ok" type="submit" class="primary"></button>
+      </div>
+    </form>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
